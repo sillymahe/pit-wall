@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Pit Wall</string>
+    <string name="title_activity_main">Pit Wall</string>
+    <string name="package_name">com.pitwall.f1timing</string>
+    <string name="custom_url_scheme">com.pitwall.f1timing</string>
+</resources>

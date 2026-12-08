@@ -1,0 +1,18 @@
+{
+  "appId": "com.pitwall.f1timing",
+  "appName": "Pit Wall",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  },
+  "android": {
+    "backgroundColor": "#03060f",
+    "allowMixedContent": true
+  }
+}

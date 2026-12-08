@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+!PitWall.spec
+cache/
+!cache/standings.json
+android_app/node_modules/
+android_app/android/.gradle/
+android_app/android/build/
+android_app/android/app/build/
+android_app/android/local.properties
+release_apk/
+.venv/
+*.log

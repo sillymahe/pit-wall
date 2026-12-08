@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pit Wall — F1 Live Timings</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <!-- LUMINOUS GLASS-REFRACTION ATMOSPHERE -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-crimson"></div>
+    <div class="ambient-orb orb-sapphire"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-orb orb-amber"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <!-- TOP TELEMETRY BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <img src="/logo.png" alt="Pit Wall" class="brand-logo" />
+          <span class="brand-name">PIT WALL</span>
+          <span class="brand-sub">F1 LIVE TIMINGS</span>
+        </div>
+        <div class="conn-pill" id="connPill">
+          <span class="conn-dot"></span>
+          <span id="connLabel">CONNECTING</span>
+        </div>
+        <div class="session-info">
+          <span class="session-country" id="sessionCountry">F1</span>
+          <span class="session-title" id="sessionTitle">Connecting to Formula 1 Timing…</span>
+          <span class="session-badge" id="sessionType">RACE</span>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="lap-pill">
+          <span class="lbl">LAP</span>
+          <span class="val mono" id="lapCounter">-- / --</span>
+        </div>
+        <div class="track-pill status-clear" id="trackStatusPill">
+          <span class="status-dot"></span>
+          <span id="trackStatusText">TRACK CLEAR</span>
+        </div>
+        <div class="weather-strip">
+          <span class="w-chip" title="Track Temperature"><i class="w-lbl">TRC</i> <b class="mono" id="wTrack">--°</b></span>
+          <span class="w-chip" title="Air Temperature"><i class="w-lbl">AIR</i> <b class="mono" id="wAir">--°</b></span>
+          <span class="w-chip" title="Humidity"><i class="w-lbl">HUM</i> <b class="mono" id="wHum">--%</b></span>
+          <span class="w-chip" title="Wind Speed"><i class="w-lbl">WND</i> <b class="mono" id="wWind">--</b></span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="btn-favs" id="favsBtn" type="button" title="Select up to 3 Favorite Teams &amp; 6–8 Favorite Drivers">
+          <span class="fav-star">★</span> FAVS <span class="favs-badge mono" id="favsCountBadge">0T · 0D</span>
+        </button>
+        <button class="btn-pill" id="modeBtn" type="button" title="Switch between Live feed & Past GP Replay">
+          REPLAY / ARCHIVE
+        </button>
+        <button class="btn-icon btn-sound on" id="soundHeaderBtn" type="button" title="Live Flag, VSC &amp; SC Sound Alerts (Click to Mute/Unmute)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+        <button class="btn-icon" id="settingsBtn" type="button" title="Customize Columns & Pit-Wall Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW SWITCHER SUB-NAV (TIMING / LAP TIMES / CHARTS / TRACK / SCHEDULE) -->
+    <nav class="view-subnav" id="viewSubnav">
+      <div class="subnav-tabs">
+        <button class="subnav-tab active" data-view="timing" type="button">Timing</button>
+        <button class="subnav-tab" data-view="laptimes" type="button">Lap times</button>
+        <button class="subnav-tab" data-view="charts" type="button">Charts</button>
+        <button class="subnav-tab" data-view="track" type="button">Track</button>
+        <button class="subnav-tab" data-view="schedule" type="button">Schedule</button>
+      </div>
+      <div class="subnav-meta">
+        <span class="subnav-hint" id="subnavHint">Live Pitwall · Click any driver to compare</span>
+      </div>
+    </nav>
+
+    <!-- REPLAY TRANSPORT BAR -->
+    <div class="replay-bar hidden" id="replayBar">
+      <div class="replay-left">
+        <span class="replay-badge">REPLAY</span>
+        <span class="replay-label" id="replayLabel">Loading session…</span>
+      </div>
+      <div class="replay-controls">
+        <button class="btn-sm" id="rpPlayPause" type="button">PLAY</button>
+        <div class="speed-group">
+          <button class="speed-btn" data-speed="1" type="button">1x</button>
+          <button class="speed-btn" data-speed="2" type="button">2x</button>
+          <button class="speed-btn active" data-speed="4" type="button">4x</button>
+          <button class="speed-btn" data-speed="10" type="button">10x</button>
+          <button class="speed-btn" data-speed="20" type="button">20x</button>
+        </div>
+        <div class="scrubber-wrap">
+          <span class="mono scrub-lap" id="rpLapText">L1</span>
+          <input type="range" id="rpSlider" min="0" max="100" value="100" />
+          <span class="mono scrub-lap" id="rpTotalText">L58</span>
+        </div>
+        <button class="btn-sm btn-live-return" id="returnLiveBtn" type="button">BACK TO LIVE</button>
+      </div>
+    </div>
+
+    <!-- ABOVE-THE-FOLD HERO VIEW (ALL 22 DRIVERS FIT WITHOUT SCROLLING) -->
+    <section class="hero-pitwall" id="heroPitwall">
+      <!-- LEFT: CLEAN LEADERBOARD -->
+      <div class="panel tower-panel">
+        <div class="tower-header-strip">
+          <div class="tower-title">
+            <span>TIMING TOWER</span>
+            <span class="sub-hint" id="gridCountHint">0 CARS</span>
+            <button class="chip chip-fav-filter" id="favFilterBtn" type="button" title="Filter Timing Tower to Favorite Teams &amp; Drivers">★ FAVS</button>
+            <span class="sel-pill hidden" id="selStatusPill">
+              <span id="selStatusTxt">0 selected</span>
+              <button type="button" id="clearSelBtn" title="Clear selected drivers">✕</button>
+            </span>
+          </div>
+          <div class="tower-legend">
+            <span class="leg"><i class="dot purple"></i>Session Best</span>
+            <span class="leg"><i class="dot green"></i>Personal Best</span>
+            <span class="leg"><i class="dot drs"></i>&lt; 1.0s DRS</span>
+            <span class="leg pit-loss-tag">Pit Loss: <b class="mono" id="pitLossTag">21.5s</b></span>
+          </div>
+        </div>
+
+        <div class="tower-table-wrap">
+          <div class="tower-thead" id="towerHead"></div>
+          <div class="tower-purple-row" id="towerPurpleRow"></div>
+          <div class="tower-tbody" id="towerBody">
+            <div class="empty-state">Waiting for F1 Live Timing stream… or click <b>REPLAY / ARCHIVE</b> to watch any
+              2023–2026 Grand Prix.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: TRACK MAP (TOP) + LAP TIMES LINE CHART / MULTI-COMPARE (BOTTOM) -->
+      <aside class="right-sidebar">
+        <!-- TRACK MAP -->
+        <div class="panel map-panel">
+          <div class="map-canvas-wrap" id="mapCanvasWrap">
+            <svg id="trackMapSvg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet">
+              <path id="trackOutlineHalo" d="" />
+              <g id="mapGaragesLayer"></g>
+              <g id="mapPitLaneLayer"></g>
+              <g id="mapSectorsLayer"></g>
+              <path id="trackOutline" d="" />
+              <g id="mapSfLayer"></g>
+              <g id="mapCornersLayer"></g>
+              <g id="mapCarsLayer"></g>
+            </svg>
+            <div class="map-legend">
+              <span class="ml-item"><i class="ml-dot s1"></i>S1</span>
+              <span class="ml-item"><i class="ml-dot s2"></i>S2</span>
+              <span class="ml-item"><i class="ml-dot s3"></i>S3</span>
+              <span class="ml-item"><i class="ml-dash pit"></i>PITS</span>
+              <span class="ml-item"><i class="ml-garage"></i>GARAGES</span>
+              <span class="ml-item"><i class="ml-check sf"></i>S/F</span>
+            </div>
+            <div class="map-empty hidden" id="mapEmpty">Track outline loading…</div>
+          </div>
+        </div>
+
+        <!-- BOTTOM RIGHT: LAP TIMES (LINE) + MULTI-DRIVER COMPARE -->
+        <div class="panel quick-panel">
+          <div class="panel-head">
+            <div class="dock-tabs" id="quickTabs">
+              <button class="dock-tab active" data-tab="laptimes" type="button">Lap Times (Line)</button>
+              <button class="dock-tab" data-tab="favs" type="button">★ Favs <span class="badge-cnt"
+                  id="favsTabBadge">0</span></button>
+              <button class="dock-tab" data-tab="compare" type="button">Compare <span class="badge-cnt"
+                  id="compareCount">0</span></button>
+              <button class="dock-tab" data-tab="battles" type="button">Battles</button>
+              <button class="dock-tab" data-tab="radio" type="button">Radio <span class="badge-cnt"
+                  id="radioCount">0</span></button>
+            </div>
+          </div>
+
+          <div class="dock-body">
+            <!-- TAB 1: LAP TIMES (LINE) MULTI-DRIVER CHART -->
+            <div class="tab-pane active" id="tab-laptimes">
+              <div class="chart-toolbar">
+                <div class="drv-picker-wrap">
+                  <span class="ct-lbl">DRIVERS</span>
+                  <button class="drv-select-btn" id="drvSelectBtn" type="button">
+                    <span id="drvSelectLabel">Top 5 (Auto)</span>
+                    <span>▾</span>
+                  </button>
+                  <div class="drv-dropdown hidden" id="drvDropdown">
+                    <div class="drv-dd-actions">
+                      <button type="button" id="ddTop3">Top 3</button>
+                      <button type="button" id="ddTop5">Top 5</button>
+                      <button type="button" id="ddFavs" title="Select Favorite Drivers">★ Favs</button>
+                      <button type="button" id="ddAll">All</button>
+                      <button type="button" id="ddClear">Clear</button>
+                    </div>
+                    <div class="drv-dd-list" id="drvDropdownList"></div>
+                  </div>
+                </div>
+
+                <div class="outlier-toggle">
+                  <span class="ct-lbl">OUTLIERS</span>
+                  <button class="chip active" id="outliersHideBtn" type="button">HIDE</button>
+                  <button class="chip" id="outliersShowBtn" type="button">SHOW</button>
+                </div>
+              </div>
+
+              <div class="chart-wrap" id="lapChartWrap">
+                <svg id="lapChartSvg" viewBox="0 0 640 245" preserveAspectRatio="none"></svg>
+                <div class="chart-tooltip hidden" id="lapChartTooltip"></div>
+                <div class="map-empty hidden" id="lapChartEmpty">Collecting lap history…</div>
+              </div>
+            </div>
+
+            <!-- TAB 1B: FAVORITE TEAMS & DRIVERS QUICK LOOKUP -->
+            <div class="tab-pane" id="tab-favs">
+              <div class="favs-lookup-wrap" id="favsLookupWrap">
+                <div class="empty-state">Select up to 3 favorite teams and 6–8 favorite drivers for quick performance lookup.</div>
+              </div>
+            </div>
+
+            <!-- TAB 2: MULTI-DRIVER COMPARISON -->
+            <div class="tab-pane" id="tab-compare">
+              <div class="compare-grid" id="compareGrid">
+                <div class="empty-state">Click 1 or more drivers in the Leaderboard or Track Map to compare them
+                  side-by-side.</div>
+              </div>
+            </div>
+
+            <!-- TAB 3: BATTLES & PACE -->
+            <div class="tab-pane" id="tab-battles">
+              <div class="intel-stack">
+                <div class="subhead">CLOSEST ON-TRACK BATTLES (&lt; 1.25s)</div>
+                <div class="battles-list" id="battlesList"></div>
+              </div>
+            </div>
+
+            <!-- TAB 4: QUICK RADIO -->
+            <div class="tab-pane" id="tab-radio">
+              <div class="radio-player-bar hidden" id="radioActiveBar">
+                <span class="mono" id="radioNowPlaying">Playing…</span>
+                <audio id="radioAudio" controls></audio>
+              </div>
+              <div class="radio-list" id="radioListQuick"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- BELOW THE FOLD: WIDE, SIMPLIFIED RACE CONTROL + STANDINGS + FULL RADIO TRANSCRIPTS -->
+    <section class="lower-deck">
+      <div class="panel rc-wide-panel">
+        <div class="panel-head">
+          <div class="panel-title">RACE CONTROL, PENALTIES &amp; TRACK LIMITS <span class="ist-badge">IST
+              (UTC+5:30)</span></div>
+          <div class="chip-filters" id="rcFilters">
+            <button class="chip active" data-filter="all" type="button">All</button>
+            <button class="chip" data-filter="flag" type="button">Flags</button>
+            <button class="chip" data-filter="penalty" type="button">Penalties</button>
+            <button class="chip" data-filter="track_limit" type="button">Track Limits</button>
+          </div>
+        </div>
+
+        <div class="rc-body-split">
+          <div class="rc-side-summary">
+            <div class="rc-subcard">
+              <div class="rc-subhead-bar rc-subhead-red">PENALTIES</div>
+              <div class="pen-list" id="penaltiesWideStrip"></div>
+            </div>
+            <div class="rc-subcard">
+              <div class="rc-subhead-bar rc-subhead-orange">TRACK LIMITS</div>
+              <div class="tl-grid" id="trackLimitsWideStrip"></div>
+            </div>
+          </div>
+          <div class="rc-wide-feed" id="rcFeed"></div>
+        </div>
+      </div>
+
+      <div class="lower-split">
+        <div class="panel lower-card">
+          <div class="panel-head">
+            <div class="panel-title">CHAMPIONSHIP STANDINGS <span class="live-tag hidden" id="standingsLiveTag">LIVE
+                PTS</span></div>
+          </div>
+          <div class="standings-grid">
+            <div class="standings-col">
+              <div class="subhead">DRIVERS</div>
+              <div class="standings-list" id="drvStandingsList"></div>
+            </div>
+            <div class="standings-col">
+              <div class="subhead">CONSTRUCTORS</div>
+              <div class="standings-list" id="conStandingsList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel lower-card">
+          <div class="panel-head">
+            <div class="panel-title">TEAM RADIO &amp; AUTO-TRANSCRIPTS</div>
+            <button class="btn-sm" id="transcribeAllBtn" type="button">Transcribe All</button>
+          </div>
+          <div class="radio-list wide-radio-list" id="radioListFull"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL VIEW: LAP TIMES MATRIX & PACE -->
+    <section class="full-view hidden" id="view-laptimes">
+      <div class="panel full-view-panel">
+        <div class="panel-head">
+          <div class="panel-title">LAP TIMES &amp; PACE EXPLORER</div>
+          <div class="charts-head-actions">
+            <div class="drv-picker-wrap">
+              <span class="ct-lbl">COMPARE</span>
+              <button class="btn-sm" id="ltViewTop5" type="button">Top 5</button>
+              <button class="btn-sm" id="ltViewFavs" type="button">★ Favs</button>
+              <button class="btn-sm" id="ltViewAll" type="button">All</button>
+            </div>
+            <button class="chip active" id="ltViewOutliersBtn" type="button">Hide Pit/SC Outliers</button>
+          </div>
+        </div>
+        <div class="lt-full-body">
+          <div class="lt-full-chart-box">
+            <svg id="ltFullChartSvg" viewBox="0 0 1100 320" preserveAspectRatio="none"></svg>
+            <div class="chart-tooltip hidden" id="ltFullTooltip"></div>
+            <div class="map-empty hidden" id="ltFullEmpty">Collecting lap history…</div>
+          </div>
+          <div class="lt-matrix-wrap" id="ltMatrixWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL VIEW: 12-CHART ANALYTICS SUITE -->
+    <section class="full-view hidden" id="view-charts">
+      <div class="charts-pill-bar" id="chartsPillBar">
+        <button class="chart-cat-pill active" data-chart="positions" type="button">Race Positions</button>
+        <button class="chart-cat-pill" data-chart="gap" type="button">Gap to Leader</button>
+        <button class="chart-cat-pill" data-chart="strategy" type="button">Tyre Strategy</button>
+        <button class="chart-cat-pill" data-chart="fastest" type="button">Fastest Laps</button>
+        <button class="chart-cat-pill" data-chart="evolution" type="button">Lap Time Evolution</button>
+        <button class="chart-cat-pill" data-chart="pace_drivers" type="button">Pace: Drivers</button>
+        <button class="chart-cat-pill" data-chart="pace_teams" type="button">Pace: Teams</button>
+        <button class="chart-cat-pill" data-chart="degradation" type="button">Tyre Degradation</button>
+        <button class="chart-cat-pill" data-chart="avg_pos" type="button">Average Positions</button>
+        <button class="chart-cat-pill" data-chart="traffic" type="button">Traffic &amp; Clean Air</button>
+        <button class="chart-cat-pill" data-chart="top_speed" type="button">Top Speed</button>
+        <button class="chart-cat-pill" data-chart="driver_times" type="button">Driver Times</button>
+      </div>
+
+      <div class="panel chart-stage-panel">
+        <div class="chart-stage-head">
+          <div class="chart-stage-title-wrap">
+            <h2 id="chartStageTitle">Race Positions</h2>
+            <span class="chart-stage-sub" id="chartStageSub">Lap-by-lap race order with pit stops &amp; tyre compounds</span>
+          </div>
+          <div class="chart-stage-controls" id="chartStageControls"></div>
+        </div>
+        <div class="chart-stage-body" id="chartStageBody"></div>
+      </div>
+    </section>
+
+    <!-- FULL VIEW: TRACK MAP (2D + INTERACTIVE 3D) & COMPACT TIMING TOWER -->
+    <section class="full-view hidden" id="view-track">
+      <div class="track-view-grid">
+        <div class="panel track-view-map-panel">
+          <div class="track-view-head">
+            <div class="track-view-title">
+              <span class="tv-slash">//</span> TRACK MAP
+              <span class="tv-circuit" id="tvCircuitName"></span>
+            </div>
+            <div class="track-view-controls">
+              <div class="tv-mode-group" id="tvModeGroup">
+                <button class="tv-mode-btn active" data-tvmode="2d" type="button">2D</button>
+                <button class="tv-mode-btn" data-tvmode="3d" type="button">3D</button>
+              </div>
+              <div class="tv-drag-group hidden" id="tv3dDragGroup">
+                <button class="tv-ctrl-btn active" id="tvDragPanBtn" type="button" title="Left-drag moves the map">Move</button>
+                <button class="tv-ctrl-btn" id="tvDragOrbitBtn" type="button" title="Left-drag rotates &amp; tilts 3D view">Orbit</button>
+              </div>
+              <button class="tv-ctrl-btn" id="tvZoomInBtn" type="button" title="Zoom In">+</button>
+              <button class="tv-ctrl-btn" id="tvZoomOutBtn" type="button" title="Zoom Out">−</button>
+              <button class="tv-ctrl-btn" id="tvResetViewBtn" type="button" title="Reset Camera / Zoom">Reset</button>
+            </div>
+          </div>
+
+          <div class="track-view-stage" id="trackViewStage">
+            <!-- 2D VECTOR MAP -->
+            <div class="tv-canvas-layer" id="trackView2DWrap">
+              <svg id="trackView2DSvg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet">
+                <g id="tv2dViewport">
+                  <path id="tv2dHalo" d="" />
+                  <g id="tv2dGaragesLayer"></g>
+                  <g id="tv2dPitLaneLayer"></g>
+                  <g id="tv2dSectorsLayer"></g>
+                  <g id="tv2dSfLayer"></g>
+                  <g id="tv2dCornersLayer"></g>
+                  <g id="tv2dCarsLayer"></g>
+                </g>
+              </svg>
+            </div>
+
+            <!-- 3D INTERACTIVE CANVAS -->
+            <div class="tv-canvas-layer hidden" id="trackView3DWrap">
+              <canvas id="trackView3DCanvas"></canvas>
+              <div class="tv-3d-hint">Drag: Move · Right-drag or Shift+Drag: Rotate &amp; Tilt · Scroll: Zoom · Click Car: Select</div>
+            </div>
+
+            <div class="map-legend">
+              <span class="ml-item"><i class="ml-dot s1"></i>S1</span>
+              <span class="ml-item"><i class="ml-dot s2"></i>S2</span>
+              <span class="ml-item"><i class="ml-dot s3"></i>S3</span>
+              <span class="ml-item"><i class="ml-dash pit"></i>PITS</span>
+              <span class="ml-item"><i class="ml-garage"></i>GARAGES</span>
+              <span class="ml-item"><i class="ml-check sf"></i>S/F</span>
+            </div>
+            <div class="map-empty hidden" id="trackViewEmpty">Track outline loading…</div>
+          </div>
+        </div>
+
+        <aside class="panel track-view-tower-panel">
+          <div class="track-view-head">
+            <div class="track-view-title"><span class="tv-slash">//</span> TIMING TOWER</div>
+            <span class="tv-cars-badge mono" id="tvCarsCount">0 CARS</span>
+          </div>
+          <div class="tv-tower-list" id="trackViewTowerList"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FULL VIEW: INTERACTIVE 3D GLOBE & SEASON SCHEDULE -->
+    <section class="full-view hidden" id="view-schedule">
+      <div class="schedule-stage" id="scheduleStage">
+        <canvas id="schedGlobeCanvas"></canvas>
+
+        <!-- TOP RIGHT: BACK TO TIMING, GLOBE OVERVIEW & SEASON PICKER -->
+        <div class="sched-top-right">
+          <button class="sched-ctrl-pill sched-back-btn" id="schedBackMainBtn" type="button" title="Return to Main Timing Tab">
+            ← Back to Timing
+          </button>
+          <button class="sched-ctrl-pill" id="schedGlobeResetBtn" type="button" title="Zoom back out to full 3D Globe">
+            Globe Overview
+          </button>
+          <select id="schedYearSelect" class="sched-year-select" title="Select Season">
+            <option value="2027">Season 2027</option>
+            <option value="2026" selected>Season 2026</option>
+            <option value="2025">Season 2025</option>
+            <option value="2024">Season 2024</option>
+            <option value="2023">Season 2023</option>
+          </select>
+        </div>
+
+        <!-- TOP LEFT FLOATING PANEL: ROUND & WEEKEND SCHEDULE -->
+        <div class="sched-left-card" id="schedLeftCard">
+          <div class="sched-card-top">
+            <div class="sched-round-badges" id="schedRoundBadges">
+              <span class="sched-round-num">ROUND 1</span>
+            </div>
+            <div class="sched-nav-arrows">
+              <button class="sched-arrow-btn" id="schedPrevRoundBtn" type="button" title="Previous Round">‹</button>
+              <button class="sched-arrow-btn" id="schedNextRoundBtn" type="button" title="Next Round">›</button>
+            </div>
+          </div>
+
+          <div class="sched-gp-header" id="schedGpHeader">
+            <div class="sched-gp-title-row">
+              <span id="schedFlagWrap"></span>
+              <span class="sched-country-name" id="schedCountryName">Loading…</span>
+            </div>
+            <div class="sched-official-name" id="schedOfficialName"></div>
+          </div>
+
+          <button class="sched-details-toggle" id="schedCircuitToggle" type="button">
+            <span>CIRCUIT DETAILS</span>
+            <span id="schedDetailsArrow">▾</span>
+          </button>
+          <div class="sched-details-body hidden" id="schedDetailsBody"></div>
+
+          <div class="sched-sessions-head">
+            <span class="sched-sessions-lbl">WEEKEND SCHEDULE</span>
+            <div class="sched-tz-toggle" id="schedTzToggle">
+              <button class="sched-tz-btn active" data-tz="local" type="button">Your time</button>
+              <button class="sched-tz-btn" data-tz="track" type="button">Track time</button>
+            </div>
+          </div>
+          <div class="sched-sessions-list" id="schedSessionsList">
+            <div class="empty-state">Loading schedule…</div>
+          </div>
+        </div>
+
+        <!-- BOTTOM HORIZONTAL ROUND CAROUSEL -->
+        <div class="sched-bottom-bar">
+          <button class="sched-scroll-btn" id="schedScrollLeft" type="button" title="Scroll Left">‹</button>
+          <div class="sched-carousel" id="schedCarousel"></div>
+          <button class="sched-scroll-btn" id="schedScrollRight" type="button" title="Scroll Right">›</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- REPLAY / SESSION PICKER MODAL -->
+  <div class="modal-backdrop hidden" id="replayModal">
+    <div class="modal modal-md">
+      <div class="modal-head">
+        <h3>Load Grand Prix Session (Free Archive Replay)</h3>
+        <button class="modal-close" data-close="replayModal" type="button">✕</button>
+      </div>
+      <div class="modal-toolbar">
+        <div class="year-pills" id="yearPills">
+          <button class="chip active" data-year="2026" type="button">2026</button>
+          <button class="chip" data-year="2025" type="button">2025</button>
+          <button class="chip" data-year="2024" type="button">2024</button>
+          <button class="chip" data-year="2023" type="button">2023</button>
+        </div>
+        <input type="text" id="sessionSearch" class="search-input" placeholder="Search circuit, GP, or session…" />
+      </div>
+      <div class="session-list" id="sessionList">
+        <div class="empty-state">Loading sessions…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS & COLUMN CUSTOMIZER MODAL -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <h3>Pitwall Settings &amp; Column Layout</h3>
+        <button class="modal-close" data-close="settingsModal" type="button">✕</button>
+      </div>
+      <div class="settings-body">
+        <div class="settings-top-row">
+          <div class="setting-group">
+            <label>Preset Profile</label>
+            <div class="btn-group">
+              <button class="chip" id="presetCompact" type="button">Clean LiveData</button>
+              <button class="chip" id="presetBalanced" type="button">Pit-Wall Default</button>
+              <button class="chip" id="presetFull" type="button">All Telemetry</button>
+            </div>
+          </div>
+          <div class="setting-group">
+            <label>Pit Lane Time Loss (s)</label>
+            <div class="inline-num">
+              <input type="number" id="pitLossInput" step="0.5" min="10" max="40" placeholder="Auto" />
+              <button class="btn-sm" id="pitLossSave" type="button">Apply</button>
+              <button class="btn-sm" id="pitLossAuto" type="button">Auto</button>
+            </div>
+          </div>
+          <div class="setting-group">
+            <label>Audio Alerts (Flags, VSC &amp; SC)</label>
+            <div class="btn-group">
+              <button class="chip" id="soundToggle" type="button">Alerts: ON</button>
+              <button class="btn-sm" id="testSoundBtn" type="button" title="Preview Flag Notification &amp; Sound">Test Alert</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="columns-dual">
+          <div class="col-box">
+            <div class="col-box-head">
+              <span>ACTIVE COLUMNS <small>(drag to reorder)</small></span>
+            </div>
+            <div class="col-items" id="activeColsList"></div>
+          </div>
+          <div class="col-box">
+            <div class="col-box-head">
+              <span>AVAILABLE COLUMNS <small>(click + to add)</small></span>
+            </div>
+            <div class="col-items" id="availColsList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAVORITES PICKER MODAL (UP TO 3 TEAMS + 6-8 DRIVERS) -->
+  <div class="modal-backdrop hidden" id="favsModal">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <h3>★ Favorite Teams &amp; Drivers <small class="modal-sub-hint">(Quick Performance Watchlist)</small></h3>
+        <button class="modal-close" data-close="favsModal" type="button">✕</button>
+      </div>
+      <div class="fav-toast hidden" id="favLimitToast"></div>
+      <div class="favs-modal-body">
+        <div class="fav-section">
+          <div class="fav-sec-head">
+            <div>
+              <span class="fav-sec-title">FAVORITE TEAMS</span>
+              <span class="fav-sec-sub">Select up to 3 constructors</span>
+            </div>
+            <div class="fav-sec-actions">
+              <span class="fav-meter mono" id="favTeamMeter">0 / 3</span>
+              <button class="btn-sm" id="clearFavTeamsBtn" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="fav-teams-grid" id="favTeamsGrid"></div>
+        </div>
+
+        <div class="fav-section">
+          <div class="fav-sec-head">
+            <div>
+              <span class="fav-sec-title">FAVORITE DRIVERS</span>
+              <span class="fav-sec-sub" id="favDriverGoalHint">Target 6–8 drivers (max 8)</span>
+            </div>
+            <div class="fav-sec-actions">
+              <input type="text" id="favDriverSearch" class="search-input fav-search" placeholder="Search driver or team…" />
+              <span class="fav-meter mono" id="favDriverMeter">0 / 8</span>
+              <button class="btn-sm" id="autoPickFavDriversBtn" type="button" title="Pick current Top 6 drivers">Top 6</button>
+              <button class="btn-sm" id="clearFavDriversBtn" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="fav-drivers-grid" id="favDriversGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="live-alert-stack" id="liveAlertStack" aria-live="polite"></div>
+  <div class="global-toast hidden" id="globalToast"></div>
+  <script src="/standalone_engine.js"></script>
+  <script src="/app.js"></script>
+  <script src="/charts.js"></script>
+  <script src="/track_view.js"></script>
+  <script src="/schedule.js"></script>
+</body>
+
+</html>
